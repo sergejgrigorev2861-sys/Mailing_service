@@ -40,3 +40,5 @@
 
 ## Кастомные команды
 - `poetry run python manage.py create_moderator_group` — создает группу «Менеджеры» с необходимыми правами (если реализовано).
+
+MIT
