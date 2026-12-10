@@ -1,0 +1,9 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Мои сообщения</h1>
+<ul>
+    {% for message in messages %}
+        <li>{{ message.subject }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

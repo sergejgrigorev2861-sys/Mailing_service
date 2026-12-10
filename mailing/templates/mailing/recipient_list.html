@@ -1,0 +1,9 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Мои получатели</h1>
+<ul>
+    {% for recipient in recipients %}
+        <li>{{ recipient.email }} ({{ recipient.full_name }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}

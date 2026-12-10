@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сервис рассылок</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-5">Сервис управления рассылками</h1>
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm">
+                    <h3>Всего рассылок</h3>
+                    <p class="display-4">{{ total_mailings }}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm">
+                    <h3>Активных рассылок</h3>
+                    <p class="display-4">{{ active_mailings }}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm">
+                    <h3>Уникальных получателей</h3>
+                    <p class="display-4">{{ total_recipients }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{% url 'mailing:recipient_list' %}" class="btn btn-outline-primary">Мои получатели</a>
+            <a href="{% url 'mailing:message_list' %}" class="btn btn-outline-primary">Мои сообщения</a>
+            <a href="{% url 'mailing:mailing_list' %}" class="btn btn-outline-primary">Мои рассылки</a>
+            <a href="{% url 'mailing:statistics' %}" class="btn btn-info">Статистика</a>
+            <a href="/admin/" class="btn btn-primary">Перейти в админку</a>
+
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'users:logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'users:login' %}" class="btn btn-outline-success">Войти</a>
+                <a href="{% url 'users:register' %}" class="btn btn-success">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

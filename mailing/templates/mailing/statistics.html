@@ -1,0 +1,43 @@
+{% extends 'mailing/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Статистика</h1>
+    <p class="text-muted">Здесь отображается статистика по попыткам отправки сообщений.</p>
+
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h4>Всего попыток</h4>
+                <p class="display-4">{{ total_attempts }}</p>
+                <small class="text-muted">Общее количество запусков рассылок</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h4>Успешных</h4>
+                <p class="display-4 text-success">{{ successful_attempts }}</p>
+                <small class="text-muted">Письма доставлены</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h4>Неуспешных</h4>
+                <p class="display-4 text-danger">{{ failed_attempts }}</p>
+                <small class="text-muted">Ошибки при отправке</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h4>Отправлено сообщений</h4>
+                <p class="display-4">{{ total_messages_sent }}</p>
+                <small class="text-muted">Количество успешных отправок</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'mailing:home' %}" class="btn btn-secondary">Назад на главную</a>
+    </div>
+</div>
+{% endblock %}
