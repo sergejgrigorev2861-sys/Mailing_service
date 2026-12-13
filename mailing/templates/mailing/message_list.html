@@ -1,9 +1,12 @@
 {% extends 'mailing/base.html' %}
 {% block content %}
 <h1>Мои сообщения</h1>
+<a href="{% url 'mailing:message_create' %}" class="btn btn-primary mb-3">Создать сообщение</a>
 <ul>
     {% for message in messages %}
-        <li>{{ message.subject }}</li>
+        <li>
+            <a href="{% url 'mailing:message_detail' message.pk %}">{{ message.subject }}</a>
+        </li>
     {% endfor %}
 </ul>
 {% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Рассылка №{{ mailing.id }}</h2>
+    <p><strong>Статус:</strong> {{ mailing.status }}</p>
+    <p><strong>Начало:</strong> {{ mailing.start_time }}</p>
+    <p><strong>Окончание:</strong> {{ mailing.end_time }}</p>
+    <p><strong>Сообщение:</strong> {{ mailing.message.subject }}</p>
+    <p><strong>Получатели:</strong> {% for r in mailing.recipients.all %}{{ r.email }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    <a href="{% url 'mailing:start_mailing' mailing.pk %}" class="btn btn-success">Запустить рассылку</a>
+    <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger">Удалить</a>
+    <a href="{% url 'mailing:mailing_list' %}" class="btn btn-secondary">Назад</a>
+</div>
+{% endblock %}

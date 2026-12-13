@@ -1,9 +1,12 @@
 {% extends 'mailing/base.html' %}
 {% block content %}
 <h1>Мои получатели</h1>
+<a href="{% url 'mailing:recipient_create' %}" class="btn btn-primary mb-3">Создать получателя</a>
 <ul>
     {% for recipient in recipients %}
-        <li>{{ recipient.email }} ({{ recipient.full_name }})</li>
+        <li>
+            <a href="{% url 'mailing:recipient_detail' recipient.pk %}">{{ recipient.email }} ({{ recipient.full_name }})</a>
+        </li>
     {% endfor %}
 </ul>
 {% endblock %}
