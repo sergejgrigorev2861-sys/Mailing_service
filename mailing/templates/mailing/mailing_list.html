@@ -1,9 +1,12 @@
 {% extends 'mailing/base.html' %}
 {% block content %}
 <h1>Мои рассылки</h1>
+<a href="{% url 'mailing:mailing_create' %}" class="btn btn-primary mb-3">Создать рассылку</a>
 <ul>
     {% for mailing in mailings %}
-        <li>Рассылка {{ mailing.id }} ({{ mailing.status }})</li>
+        <li>
+            <a href="{% url 'mailing:mailing_detail' mailing.pk %}">Рассылка {{ mailing.id }} ({{ mailing.status }})</a>
+        </li>
     {% endfor %}
 </ul>
 {% endblock %}
